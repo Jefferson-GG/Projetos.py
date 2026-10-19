@@ -1,0 +1,18 @@
+class carro:
+    def __init__(self, marca, modelo, ano):
+        self.marca = marca
+        self.modelo = modelo
+        self.ano = ano
+        self.quilometragem = quilometragem = 10
+
+    def drive(self, km: int):
+        self.quilometragem += km
+
+    def descricao(self) -> str:
+        return f"{self.marca} {self.modelo} {self.ano}: {self.quilometragem} km"
+
+meu_carro = carro("Toyota", "Corolla", 2020)
+meu_carro.drive(150)
+meu_carro.drive(75)
+
+print(meu_carro.descricao())
