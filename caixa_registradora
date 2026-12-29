@@ -1,0 +1,52 @@
+from decimal import Decimal, InvalidOperation
+
+
+def ler_valor(mensagem):
+	while True:
+		try:
+			valor = Decimal(input(mensagem).replace(",", ".")).quantize(Decimal("0.01"))
+			if valor < 0:
+				print("Digite um valor igual ou maior que zero.")
+				continue
+			return valor
+		except InvalidOperation:
+			print("Valor inválido. Digite um número, por exemplo 12,50.")
+
+
+def formatar_dinheiro(valor):
+	return f"R$ {valor:.2f}".replace(".", ",")
+
+
+def main():
+	saldo = ler_valor("Informe o saldo inicial do caixa: R$ ")
+
+	while True:
+		print("\n--- Caixa registradora ---")
+		print("1. Registrar venda")
+		print("2. Consultar saldo")
+		print("3. Encerrar")
+		opcao = input("Escolha uma opção: ").strip()
+
+		if opcao == "1":
+			total = ler_valor("Valor total da venda: R$ ")
+			recebido = ler_valor("Valor recebido: R$ ")
+
+			if recebido < total:
+				print(f"Valor insuficiente. Faltam {formatar_dinheiro(total - recebido)}.")
+				continue
+
+			troco = recebido - total
+			saldo += total
+			print(f"Troco: {formatar_dinheiro(troco)}")
+			print(f"Venda registrada. Saldo do caixa: {formatar_dinheiro(saldo)}")
+		elif opcao == "2":
+			print(f"Saldo atual: {formatar_dinheiro(saldo)}")
+		elif opcao == "3":
+			print(f"Caixa encerrado. Saldo final: {formatar_dinheiro(saldo)}")
+			break
+		else:
+			print("Opção inválida.")
+
+
+if __name__ == "__main__":
+	main()
